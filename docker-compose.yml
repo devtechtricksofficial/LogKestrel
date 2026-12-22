@@ -1,0 +1,40 @@
+services:
+  mongo:
+    image: mongo:8
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: ["mongo:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      retries: 12
+
+  postgres:
+    image: postgres:17-alpine
+    ports: ["127.0.0.1:5432:5432"]
+    environment:
+      POSTGRES_USER: tailboard
+      POSTGRES_PASSWORD: tailboard
+      POSTGRES_DB: tailboard
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tailboard"]
+      interval: 5s
+      retries: 12
+
+  # The whole app in one container: docker compose --profile app up --build
+  app:
+    profiles: [app]
+    build: .
+    command: sh -c "node apps/api/src/seed.ts && exec node apps/api/src/server.ts"
+    ports: ["127.0.0.1:4000:4000"]
+    environment:
+      MONGO_URL: mongodb://mongo:27017/tailboard
+      POSTGRES_URL: postgres://tailboard:tailboard@postgres:5432/tailboard
+      DEMO_MODE: "true"
+    depends_on:
+      mongo: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+
+volumes:
+  mongo:
+  postgres:

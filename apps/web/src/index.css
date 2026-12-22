@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* The interface is ink on paper. Colour is reserved for severity, plus service identity in line charts. */
+:root {
+  color-scheme: light;
+  --page: #eff1f2;
+  --surface: #ffffff;
+  --sunken: #f6f7f8;
+  --hover: #eef0f2;
+  --line: #dfe3e6;
+  --line-strong: #bcc4c9;
+  --ink: #14181b;
+  --ink-2: #515b62;
+  --ink-3: #69747b;
+
+  --error: #dc3c3d;
+  --warn: #fbb315;
+  --info: #a9b6be;
+  --debug: #d3dade;
+  --good: #0aac23;
+  --error-text: #b3211f;
+  --warn-text: #825600;
+  --good-text: #006c10;
+  --error-wash: #fdeeed;
+  --mark: #ffe9a8;
+
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0c0f11;
+  --surface: #15191c;
+  --sunken: #101416;
+  --hover: #1f2529;
+  --line: #283036;
+  --line-strong: #46525a;
+  --ink: #edf1f3;
+  --ink-2: #a5b1b8;
+  --ink-3: #87939a;
+
+  --info: #5b6a73;
+  --debug: #38434a;
+  --error-text: #ff8f8b;
+  --warn-text: #fcc551;
+  --good-text: #53c556;
+  --error-wash: #2c1819;
+  --mark: #5c4708;
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+}
+
+@theme inline {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-error: var(--error);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+  --color-debug: var(--debug);
+  --color-good: var(--good);
+  --color-error-text: var(--error-text);
+  --color-warn-text: var(--warn-text);
+  --color-good-text: var(--good-text);
+  --color-error-wash: var(--error-wash);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  mark {
+    background: var(--mark);
+    color: inherit;
+    border-radius: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(8 11 13 / 0.45);
+  }
+  dialog[open] {
+    animation: rise 0.16s ease-out;
+  }
+  /* Show operators as typed: ">=" must not turn into a single glyph. */
+  .font-mono {
+    font-variant-ligatures: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes arrive {
+  from {
+    background: var(--hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

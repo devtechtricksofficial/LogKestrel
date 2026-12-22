@@ -1,0 +1,31 @@
+{
+  "name": "tailboard",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d --wait mongo postgres",
+    "db:down": "docker compose down",
+    "seed": "npm run seed -w @tailboard/api --",
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w @tailboard/api\" \"npm run dev -w @tailboard/web\"",
+    "build": "npm run build -w @tailboard/web",
+    "start": "npm run start -w @tailboard/api",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
