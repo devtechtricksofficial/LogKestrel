@@ -1,5 +1,21 @@
 # Tailboard
+![CI](https://github.com/devtechtricksofficial/log-monitoring-dashboard-project/actions/workflows/ci.yml/badge.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22.18+-5FA04E?logo=nodedotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-087EA4?logo=react&logoColor=white)
+![Fastify](https://img.shields.io/badge/Fastify-5-000000?logo=fastify&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-8-47A248?logo=mongodb&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
 
+| Part       | Built with                                              |
+| ---------- | ------------------------------------------------------- |
+| Web app    | React, TanStack Query and Virtual, Tailwind CSS, Vite   |
+| API        | Node.js, Fastify, Zod, Server-Sent Events               |
+| Data       | MongoDB for logs and metrics, PostgreSQL for the rest   |
+| AI         | Claude API (optional)                                   |
+| Quality    | Vitest, Biome, GitHub Actions, Docker                   |
+
+**Author:** [devtechtricksofficial](https://github.com/devtechtricksofficial)
 A log monitoring platform: ship logs and metrics from your services, search them, tail them live, and get an incident when something crosses a limit. It covers the core of what an ELK + Grafana setup does, in one TypeScript codebase.
 
 ![Overview](docs/overview.png)
