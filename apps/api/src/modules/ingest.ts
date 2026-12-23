@@ -1,4 +1,4 @@
-import { IngestLogsBody, IngestMetricsBody, type LogInput, type MetricSample } from '@tailboard/shared';
+import { IngestLogsBody, IngestMetricsBody, type LogInput, type MetricSample } from '@logkestrel/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { MongoBulkWriteError, ObjectId, type WriteError } from 'mongodb';
 import type { Deps } from '../app.ts';
@@ -87,8 +87,8 @@ export class IngestService {
 function keyResolver(sql: Sql) {
   const cache = new Map<string, { service: string; expires: number }>();
   return async (request: FastifyRequest): Promise<string> => {
-    const key = /^Bearer (tb_\S+)$/.exec(request.headers.authorization ?? '')?.[1];
-    if (!key) throw new HttpError(401, 'missing_api_key', 'Send an API key as "Authorization: Bearer tb_…"');
+    const key = /^Bearer (lk_\S+)$/.exec(request.headers.authorization ?? '')?.[1];
+    if (!key) throw new HttpError(401, 'missing_api_key', 'Send an API key as "Authorization: Bearer lk_…"');
     const hash = hashToken(key);
     const hit = cache.get(hash);
     if (hit && hit.expires > Date.now()) return hit.service;

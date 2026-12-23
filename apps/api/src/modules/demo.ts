@@ -1,4 +1,4 @@
-import { type DemoStatus, OutageBody, type Scenario } from '@tailboard/shared';
+import { type DemoStatus, OutageBody, type Scenario } from '@logkestrel/shared';
 import type { FastifyBaseLogger, FastifyInstance } from 'fastify';
 import type { Deps } from '../app.ts';
 import { HttpError } from '../lib/errors.ts';

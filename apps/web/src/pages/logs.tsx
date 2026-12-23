@@ -9,7 +9,7 @@ import {
   type QueryField,
   selectedValues,
   toggleValue,
-} from '@tailboard/shared';
+} from '@logkestrel/shared';
 import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import clsx from 'clsx';

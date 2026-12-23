@@ -1,4 +1,4 @@
-import type { LoginBody, User } from '@tailboard/shared';
+import type { LoginBody, User } from '@logkestrel/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ThemeToggle, Wordmark } from '../components/shell.tsx';

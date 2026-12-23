@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import type { Explanation, ExplanationStatus } from '@tailboard/shared';
+import type { Explanation, ExplanationStatus } from '@logkestrel/shared';
 import type { FastifyInstance } from 'fastify';
 import { ObjectId } from 'mongodb';
 import { z } from 'zod';

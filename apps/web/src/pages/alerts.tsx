@@ -1,4 +1,4 @@
-import { type AlertRule, describeCondition, formatConditionValue, type Incident } from '@tailboard/shared';
+import { type AlertRule, describeCondition, formatConditionValue, type Incident } from '@logkestrel/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Pencil, Plus, Trash2 } from 'lucide-react';

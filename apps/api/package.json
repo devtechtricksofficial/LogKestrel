@@ -1,5 +1,5 @@
 {
-  "name": "@tailboard/api",
+  "name": "@logkestrel/api",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -16,7 +16,7 @@
     "@fastify/helmet": "^13.2.1",
     "@fastify/rate-limit": "^11.3.1",
     "@fastify/static": "^11.0.0",
-    "@tailboard/shared": "^1.0.0",
+    "@logkestrel/shared": "^1.0.0",
     "fastify": "^5.12.10",
     "mongodb": "^8.0.0",
     "pg": "^8.23.1",

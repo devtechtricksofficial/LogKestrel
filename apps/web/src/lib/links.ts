@@ -1,4 +1,4 @@
-import type { AlertCondition, Incident } from '@tailboard/shared';
+import type { AlertCondition, Incident } from '@logkestrel/shared';
 
 export function logsLink(q: string, range: Record<string, string> = { range: '24h' }): string {
   return `/logs?${new URLSearchParams({ q, ...range })}`;

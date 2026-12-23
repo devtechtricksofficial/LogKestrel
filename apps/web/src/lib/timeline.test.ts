@@ -1,4 +1,4 @@
-import type { LogEntry } from '@tailboard/shared';
+import type { LogEntry } from '@logkestrel/shared';
 import { expect, test } from 'vitest';
 import { buildTimeline } from './timeline.ts';
 

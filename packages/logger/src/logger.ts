@@ -10,7 +10,7 @@ export type Level = (typeof LEVELS)[number];
 export type Fields = Record<string, unknown> & { traceId?: string };
 
 export interface LoggerOptions {
-  /** Where Tailboard runs, such as https://logs.example.com */
+  /** Where LogKestrel runs, such as https://logs.example.com */
   url: string;
   /** A key from the Services page. It also decides which service the logs belong to. */
   apiKey: string;
@@ -24,7 +24,7 @@ export interface LoggerOptions {
   flushIntervalMs?: number;
   /** Logs per request, 1000 at most. Default: 200. */
   maxBatch?: number;
-  /** Logs kept in memory while Tailboard is unreachable. Beyond it the oldest go first. Default: 10000. */
+  /** Logs kept in memory while LogKestrel is unreachable. Beyond it the oldest go first. Default: 10000. */
   maxQueue?: number;
   /** Default: 5, about 15 seconds of trying. */
   maxRetries?: number;
@@ -51,9 +51,9 @@ const describe = (error: Error) => error.stack ?? `${error.name}: ${error.messag
 
 export function createLogger(options: LoggerOptions): Logger {
   if (!options.url || !URL.canParse(options.url)) {
-    throw new TypeError('tailboard-logger: "url" must be a full URL, such as https://logs.example.com');
+    throw new TypeError('logkestrel-logger: "url" must be a full URL, such as https://logs.example.com');
   }
-  if (!options.apiKey) throw new TypeError('tailboard-logger: "apiKey" is missing');
+  if (!options.apiKey) throw new TypeError('logkestrel-logger: "apiKey" is missing');
 
   const minimum = LEVELS.indexOf(options.level ?? 'debug');
   const host = truncate(options.host || hostname() || 'unknown', 200);
@@ -65,7 +65,7 @@ export function createLogger(options: LoggerOptions): Logger {
     maxQueue: Math.max(1, options.maxQueue ?? 10_000),
     maxRetries: options.maxRetries ?? 5,
     timeoutMs: options.timeoutMs ?? 10_000,
-    onError: options.onError ?? ((error) => console.warn(`tailboard-logger: ${error.message}`)),
+    onError: options.onError ?? ((error) => console.warn(`logkestrel-logger: ${error.message}`)),
     fetch: options.fetch ?? fetch,
   });
   // Runs when a script ends by itself. process.exit() and signals skip it: call flush() there.

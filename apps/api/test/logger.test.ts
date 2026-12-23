@@ -16,7 +16,7 @@ beforeAll(async () => {
 });
 afterAll(() => t.close());
 
-test('logs sent with tailboard-logger are stored once, even when an answer is lost', async () => {
+test('logs sent with logkestrel-logger are stored once, even when an answer is lost', async () => {
   const announced: LogDoc[] = [];
   t.bus.onLogs((logs) => announced.push(...logs));
   let calls = 0;

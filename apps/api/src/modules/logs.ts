@@ -6,7 +6,7 @@ import type {
   LogEntry,
   LogPage,
   QueryTerm,
-} from '@tailboard/shared';
+} from '@logkestrel/shared';
 import type { FastifyInstance } from 'fastify';
 import { type Filter, ObjectId } from 'mongodb';
 import { z } from 'zod';

@@ -1,4 +1,4 @@
-import { METRICS, type MetricName, type MetricSeries, type MetricsResponse } from '@tailboard/shared';
+import { METRICS, type MetricName, type MetricSeries, type MetricsResponse } from '@logkestrel/shared';
 import type { FastifyInstance } from 'fastify';
 import type { Deps } from '../app.ts';
 import type { Mongo } from '../db/mongo.ts';

@@ -1,4 +1,4 @@
-import type { AlertRuleInput, IncidentEvent } from '@tailboard/shared';
+import type { AlertRuleInput, IncidentEvent } from '@logkestrel/shared';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { startTestApp, type TestApp } from './harness.ts';
 

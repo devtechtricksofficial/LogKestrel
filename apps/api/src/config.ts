@@ -6,8 +6,8 @@ const Env = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   HOST: z.string().default('127.0.0.1'),
   PORT: z.coerce.number().int().default(4000),
-  MONGO_URL: z.string().default('mongodb://127.0.0.1:27017/tailboard'),
-  POSTGRES_URL: z.string().default('postgres://tailboard:tailboard@127.0.0.1:5432/tailboard'),
+  MONGO_URL: z.string().default('mongodb://127.0.0.1:27017/logkestrel'),
+  POSTGRES_URL: z.string().default('postgres://logkestrel:logkestrel@127.0.0.1:5432/logkestrel'),
   /** Set to "true" when served over HTTPS so the session cookie is never sent in clear text. */
   COOKIE_SECURE: flag.default(false),
   /** Set to "true" only behind a proxy that overwrites X-Forwarded-For. */
@@ -33,4 +33,4 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   return result.data;
 }
 
-export const DEMO_ACCOUNT = { email: 'admin@tailboard.dev', password: 'tailboard-demo' };
+export const DEMO_ACCOUNT = { email: 'admin@logkestrel.dev', password: 'logkestrel-demo' };

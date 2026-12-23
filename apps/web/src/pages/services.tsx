@@ -1,4 +1,4 @@
-import type { ApiKey, CreatedApiKey, Service } from '@tailboard/shared';
+import type { ApiKey, CreatedApiKey, Service } from '@logkestrel/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { KeyRound, Plus } from 'lucide-react';
 import { useState } from 'react';

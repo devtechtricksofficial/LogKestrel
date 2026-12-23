@@ -1,5 +1,5 @@
-# Tailboard
-![CI](https://github.com/devtechtricksofficial/log-monitoring-dashboard-project/actions/workflows/ci.yml/badge.svg)
+# LogKestrel
+![CI](https://github.com/devtechtricksofficial/logkestrel/actions/workflows/ci.yml/badge.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22.18+-5FA04E?logo=nodedotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-087EA4?logo=react&logoColor=white)
@@ -40,8 +40,8 @@ Everything in one container instead: `docker compose --profile app up --build`, 
 
 | Demo sign-in           | Password         | Can              |
 | ---------------------- | ---------------- | ---------------- |
-| `admin@tailboard.dev`  | `tailboard-demo` | everything       |
-| `viewer@tailboard.dev` | `tailboard-demo` | look, not change |
+| `admin@logkestrel.dev`  | `logkestrel-demo` | everything       |
+| `viewer@logkestrel.dev` | `logkestrel-demo` | look, not change |
 
 ## What it does
 
@@ -52,12 +52,12 @@ Everything in one container instead: `docker compose --profile app up --build`, 
 - **Metrics**: CPU, memory, response time and throughput per service, with a crosshair shared by all charts.
 - **Alerts** on log counts, error rate or metrics. The rule form shows the current value, so you can see whether it would fire. Optional Slack-compatible webhook.
 - **Error grouping**: messages that differ only in ids and numbers count as one error.
-- **[`tailboard-logger`](packages/logger/README.md)**: a dependency-free Node.js client that batches, retries and links requests across services.
+- **[`logkestrel-logger`](packages/logger/README.md)**: a dependency-free Node.js client that batches, retries and links requests across services.
 - **Ingestion API** with per-service keys, for everything else.
 
 ```bash
 curl http://localhost:4000/v1/logs \
-  -H "Authorization: Bearer tb_…" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer lk_…" -H "Content-Type: application/json" \
   -d '{"logs":[{"level":"error","message":"Charge failed","traceId":"abc","attributes":{"status":502}}]}'
 ```
 
@@ -75,7 +75,7 @@ Put an API key from the [Claude Console](https://platform.claude.com) in `.env` 
 
 ```mermaid
 flowchart LR
-  S[Your services<br/>tailboard-logger] -- "API key" --> I[Ingestion]
+  S[Your services<br/>logkestrel-logger] -- "API key" --> I[Ingestion]
   I --> M[(MongoDB<br/>logs, metrics)]
   I --> B{{Event bus}}
   B -- SSE --> W[React app]
@@ -89,7 +89,7 @@ flowchart LR
 ```
 
 ```
-packages/logger   The npm client, tailboard-logger
+packages/logger   The npm client, logkestrel-logger
 packages/shared   Zod contracts and the search-language parser, used by both sides
 apps/api          Fastify. src/modules has one file per feature, src/lib the shared plumbing
 apps/web          React, TanStack Query and Virtual, Tailwind. Charts are hand-written SVG

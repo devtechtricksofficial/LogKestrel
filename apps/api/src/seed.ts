@@ -2,7 +2,7 @@
  * Creates the demo accounts, services, alert rules and two days of history.
  * Safe to run twice: it stops if there are already logs, unless you pass --reset.
  */
-import { type AlertRuleInput, METRICS, type Scenario } from '@tailboard/shared';
+import { type AlertRuleInput, METRICS, type Scenario } from '@logkestrel/shared';
 import { DEMO_ACCOUNT, loadConfig } from './config.ts';
 import { connectMongo, type LogDoc, type MetricDoc, prepareMongo } from './db/mongo.ts';
 import { connectPostgres, migrate } from './db/postgres.ts';
@@ -44,7 +44,7 @@ const admin = {
   email: config.ADMIN_EMAIL || DEMO_ACCOUNT.email,
   password: config.ADMIN_PASSWORD || DEMO_ACCOUNT.password,
 };
-const viewer = { email: 'viewer@tailboard.dev', password: DEMO_ACCOUNT.password };
+const viewer = { email: 'viewer@logkestrel.dev', password: DEMO_ACCOUNT.password };
 await createUser(sql, { ...admin, name: 'Demo Admin', role: 'admin' });
 if (!config.ADMIN_PASSWORD) await createUser(sql, { ...viewer, name: 'Demo Viewer', role: 'viewer' });
 

@@ -1,5 +1,5 @@
 {
-  "name": "tailboard",
+  "name": "logkestrel",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,10 +12,10 @@
   "scripts": {
     "db:up": "docker compose up -d --wait mongo postgres",
     "db:down": "docker compose down",
-    "seed": "npm run seed -w @tailboard/api --",
-    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w @tailboard/api\" \"npm run dev -w @tailboard/web\"",
-    "build": "npm run build -w @tailboard/web",
-    "start": "npm run start -w @tailboard/api",
+    "seed": "npm run seed -w @logkestrel/api --",
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w @logkestrel/api\" \"npm run dev -w @logkestrel/web\"",
+    "build": "npm run build -w @logkestrel/web",
+    "start": "npm run start -w @logkestrel/api",
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm run test --workspaces --if-present",
     "lint": "biome check .",

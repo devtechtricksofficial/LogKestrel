@@ -1,4 +1,4 @@
-import type { DemoStatus, Incident, Service, User } from '@tailboard/shared';
+import type { DemoStatus, Incident, Service, User } from '@logkestrel/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api.ts';
@@ -70,6 +70,6 @@ export function useWidth<T extends HTMLElement>() {
 
 export function useTitle(title: string) {
   useEffect(() => {
-    document.title = `${title} · Tailboard`;
+    document.title = `${title} · LogKestrel`;
   }, [title]);
 }

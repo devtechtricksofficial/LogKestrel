@@ -14,7 +14,7 @@ await app.listen({ host: config.HOST, port: config.PORT });
 alerts.start(config.ALERT_INTERVAL_SECONDS * 1_000);
 if (config.DEMO_MODE) demo.start();
 console.log(
-  `Tailboard API on http://${config.HOST}:${config.PORT}${config.DEMO_MODE ? ' (demo traffic on)' : ''}`,
+  `LogKestrel API on http://${config.HOST}:${config.PORT}${config.DEMO_MODE ? ' (demo traffic on)' : ''}`,
 );
 
 let stopping = false;

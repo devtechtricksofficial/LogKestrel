@@ -1,27 +1,27 @@
-# tailboard-logger
+# logkestrel-logger
 
-Send structured logs from Node.js to [Tailboard](../../README.md). No dependencies.
+Send structured logs from Node.js to [LogKestrel](../../README.md). No dependencies.
 
-It isn't on npm yet. Build a tarball with `npm pack -w tailboard-logger` in this repository, then `npm install ./tailboard-logger-1.0.0.tgz` in your app.
+It isn't on npm yet. Build a tarball with `npm pack -w logkestrel-logger` in this repository, then `npm install ./logkestrel-logger-1.0.0.tgz` in your app.
 
 ```ts
-import { createLogger } from 'tailboard-logger';
+import { createLogger } from 'logkestrel-logger';
 
 const log = createLogger({
   url: 'http://localhost:4000',
-  apiKey: process.env.TAILBOARD_API_KEY, // from the Services page
+  apiKey: process.env.LOGKESTREL_API_KEY, // from the Services page
 });
 
 log.info('Order created', { orderId: 'ord_42', total: 99.5 });
 log.error('Charge failed', { orderId: 'ord_42', error }); // keeps the stack trace
 ```
 
-Attributes are searchable in Tailboard: `@orderId:ord_42`.
+Attributes are searchable in LogKestrel: `@orderId:ord_42`.
 
 ## Express
 
 ```ts
-import { httpLogger } from 'tailboard-logger';
+import { httpLogger } from 'logkestrel-logger';
 
 app.use(httpLogger(log, { skip: (req) => req.url === '/health' }));
 

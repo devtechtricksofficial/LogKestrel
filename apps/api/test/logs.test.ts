@@ -1,4 +1,4 @@
-import type { LogInput } from '@tailboard/shared';
+import type { LogInput } from '@logkestrel/shared';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { hashToken } from '../src/lib/security.ts';
 import { parseOrThrow, toMongoFilter, toPredicate } from '../src/modules/log-filter.ts';
@@ -119,10 +119,10 @@ test('explains bad queries and ranges', async () => {
 });
 
 test('ingestion takes the service from the key, and stops when the key is unknown', async () => {
-  const secret = 'tb_test-secret';
+  const secret = 'lk_test-secret';
   await t.sql.query("INSERT INTO services (name) VALUES ('billing')");
   await t.sql.query(
-    "INSERT INTO api_keys (service_id, name, prefix, key_hash) SELECT id, 'ci', 'tb_test', $1 FROM services",
+    "INSERT INTO api_keys (service_id, name, prefix, key_hash) SELECT id, 'ci', 'lk_test', $1 FROM services",
     [hashToken(secret)],
   );
   const send = (key: string, payload: object) =>
@@ -132,7 +132,7 @@ test('ingestion takes the service from the key, and stops when the key is unknow
   expect(ok.statusCode).toBe(202);
   expect((await get(`/api/logs?q=hello&${range}`)).body.items[0].service).toBe('billing');
 
-  expect((await send('tb_wrong', { logs: [{ level: 'info', message: 'x' }] })).statusCode).toBe(401);
+  expect((await send('lk_wrong', { logs: [{ level: 'info', message: 'x' }] })).statusCode).toBe(401);
   expect((await send(secret, { logs: [{ level: 'loud', message: 'x' }] })).statusCode).toBe(400);
   expect(
     (await send(secret, { logs: [{ level: 'info', message: 'x', attributes: { $where: '1' } }] })).statusCode,

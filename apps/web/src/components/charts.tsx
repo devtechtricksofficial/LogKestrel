@@ -1,4 +1,4 @@
-import type { Histogram, MetricSeries } from '@tailboard/shared';
+import type { Histogram, MetricSeries } from '@logkestrel/shared';
 import clsx from 'clsx';
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useMemo, useState } from 'react';
 import { formatBucket, formatCount, formatFull } from '../lib/format.ts';

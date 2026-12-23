@@ -1,4 +1,4 @@
-import { addTerm, type LogEntry, type Trace } from '@tailboard/shared';
+import { addTerm, type LogEntry, type Trace } from '@logkestrel/shared';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { CircleAlert, List } from 'lucide-react';

@@ -1,4 +1,4 @@
-import { type DemoStatus, describeCondition, type IncidentEvent, type Scenario } from '@tailboard/shared';
+import { type DemoStatus, describeCondition, type IncidentEvent, type Scenario } from '@logkestrel/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { LogOut, Moon, Sun, Zap } from 'lucide-react';
@@ -21,7 +21,7 @@ const NAV = [
 export const Wordmark = () => (
   <span className="flex items-center gap-2 font-semibold text-base tracking-tight">
     <img src="/favicon.svg" alt="" className="size-6 rounded-[5px] dark:ring-1 dark:ring-line-strong" />
-    Tailboard
+    LogKestrel
   </span>
 );
 

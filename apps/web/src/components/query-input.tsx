@@ -1,4 +1,4 @@
-import { parseQuery } from '@tailboard/shared';
+import { parseQuery } from '@logkestrel/shared';
 import { Search, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 

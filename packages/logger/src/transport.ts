@@ -115,7 +115,7 @@ export class Transport {
         });
         const text = await response.text();
         if (response.ok) return;
-        const message = `Tailboard answered ${response.status} ${text.slice(0, 300)}`;
+        const message = `LogKestrel answered ${response.status} ${text.slice(0, 300)}`;
         // Sending the same request again can't fix a bad key or bad data.
         if (response.status < 500 && response.status !== 429 && response.status !== 408) {
           throw new Rejected(message);

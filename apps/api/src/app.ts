@@ -4,7 +4,7 @@ import cookie from '@fastify/cookie';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import serveStatic from '@fastify/static';
-import type { ApiError } from '@tailboard/shared';
+import type { ApiError } from '@logkestrel/shared';
 import Fastify, { type FastifyError } from 'fastify';
 import { ZodError } from 'zod';
 import type { Config } from './config.ts';

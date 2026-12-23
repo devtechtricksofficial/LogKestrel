@@ -1,4 +1,4 @@
-import { type AttributeValue, parseQuery, type QueryField, type QueryTerm } from '@tailboard/shared';
+import { type AttributeValue, parseQuery, type QueryField, type QueryTerm } from '@logkestrel/shared';
 import type { Filter } from 'mongodb';
 import type { LogDoc } from '../db/mongo.ts';
 import { badRequest } from '../lib/errors.ts';

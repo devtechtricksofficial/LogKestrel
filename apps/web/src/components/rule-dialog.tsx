@@ -9,7 +9,7 @@ import {
   type MetricName,
   parseQuery,
   type Severity,
-} from '@tailboard/shared';
+} from '@logkestrel/shared';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { useDeferredValue, useState } from 'react';

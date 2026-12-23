@@ -16,8 +16,8 @@ function setup(statuses: (number | 'offline')[] = [], options: Partial<LoggerOpt
   const requests: Sent[][] = [];
   const errors: string[] = [];
   const logger = createLogger({
-    url: 'http://tailboard.test/',
-    apiKey: 'tb_x',
+    url: 'http://logkestrel.test/',
+    apiKey: 'lk_x',
     onError: (e) => errors.push(e.message),
     fetch: async (_url, init) => {
       requests.push(JSON.parse(String(init?.body)).logs);
@@ -72,7 +72,7 @@ test('does not retry a refused request, and carries on afterwards', async () => 
   logger.info('lost');
   await logger.flush();
   expect(requests).toHaveLength(1);
-  expect(errors[0]).toContain('Lost 1 logs: Tailboard answered 401');
+  expect(errors[0]).toContain('Lost 1 logs: LogKestrel answered 401');
   logger.info('kept');
   await logger.flush();
   expect(requests[1]?.[0]?.message).toBe('kept');

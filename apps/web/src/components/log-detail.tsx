@@ -1,4 +1,4 @@
-import type { LogEntry, QueryTerm } from '@tailboard/shared';
+import type { LogEntry, QueryTerm } from '@logkestrel/shared';
 import { ListFilter, ListTree, X } from 'lucide-react';
 import { Link } from 'react-router';
 import { formatDateTime } from '../lib/format.ts';

@@ -1,16 +1,16 @@
 {
-  "name": "tailboard-logger",
+  "name": "logkestrel-logger",
   "version": "1.0.0",
-  "description": "Send structured logs from Node.js to Tailboard. Batches, retries, and never throws into your app.",
+  "description": "Send structured logs from Node.js to LogKestrel. Batches, retries, and never throws into your app.",
   "keywords": [
     "logger",
     "logging",
-    "tailboard",
+    "logkestrel",
     "observability"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/devtechtricksofficial/log-monitoring-dashboard-project.git",
+    "url": "git+https://github.com/devtechtricksofficial/logkestrel.git",
     "directory": "packages/logger"
   },
   "type": "module",

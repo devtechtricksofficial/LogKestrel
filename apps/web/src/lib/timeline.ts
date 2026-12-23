@@ -1,4 +1,4 @@
-import type { LogEntry } from '@tailboard/shared';
+import type { LogEntry } from '@logkestrel/shared';
 
 export interface TimelineEvent {
   log: LogEntry;
@@ -26,7 +26,7 @@ export interface Timeline {
 const NOTABLE_WAIT = 0.2;
 
 /**
- * Tailboard stores logs, not spans, so a lane runs from a service's first sign of life to its last.
+ * LogKestrel stores logs, not spans, so a lane runs from a service's first sign of life to its last.
  * A log with `duration_ms` is written when the work ends, so its work began that much earlier.
  */
 export function buildTimeline(logs: LogEntry[]): Timeline {

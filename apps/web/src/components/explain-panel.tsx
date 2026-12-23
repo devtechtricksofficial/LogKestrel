@@ -1,4 +1,4 @@
-import type { Explanation, ExplanationStatus } from '@tailboard/shared';
+import type { Explanation, ExplanationStatus } from '@logkestrel/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { LoaderCircle, Sparkles } from 'lucide-react';
 import { Fragment, type ReactNode, useState } from 'react';

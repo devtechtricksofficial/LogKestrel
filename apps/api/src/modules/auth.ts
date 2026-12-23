@@ -1,4 +1,4 @@
-import { LoginBody, type Role, type User } from '@tailboard/shared';
+import { LoginBody, type Role, type User } from '@logkestrel/shared';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { Deps } from '../app.ts';
 import { DEMO_ACCOUNT } from '../config.ts';
@@ -6,7 +6,7 @@ import type { Sql } from '../db/postgres.ts';
 import { HttpError } from '../lib/errors.ts';
 import { hashPassword, hashToken, randomToken, verifyPassword } from '../lib/security.ts';
 
-const COOKIE = 'tailboard_session';
+const COOKIE = 'logkestrel_session';
 const SESSION_SECONDS = 7 * 24 * 60 * 60;
 
 declare module 'fastify' {

@@ -1,4 +1,4 @@
-import type { LogInput, MetricSample, Scenario } from '@tailboard/shared';
+import type { LogInput, MetricSample, Scenario } from '@logkestrel/shared';
 
 /** Pure generators for the fictional shop. Used both to backfill history and to simulate live traffic. */
 

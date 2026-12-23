@@ -17,7 +17,7 @@ COPY packages/shared/package.json packages/shared/
 COPY packages/logger/package.json packages/logger/
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
-RUN npm ci --omit=dev --workspace @tailboard/api --workspace @tailboard/shared && npm cache clean --force
+RUN npm ci --omit=dev --workspace @logkestrel/api --workspace @logkestrel/shared && npm cache clean --force
 COPY packages/shared packages/shared
 COPY apps/api apps/api
 COPY --from=build /app/apps/web/dist apps/web/dist

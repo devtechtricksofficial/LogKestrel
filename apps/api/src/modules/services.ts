@@ -1,4 +1,4 @@
-import { type ApiKey, ApiKeyInput, type CreatedApiKey, type Service, ServiceInput } from '@tailboard/shared';
+import { type ApiKey, ApiKeyInput, type CreatedApiKey, type Service, ServiceInput } from '@logkestrel/shared';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { Deps } from '../app.ts';
@@ -47,7 +47,7 @@ export function serviceRoutes({ sql }: Deps) {
     app.post('/services/:id/keys', { preHandler: requireAdmin }, async (request, reply) => {
       const { id } = IdParams.parse(request.params);
       const { name } = ApiKeyInput.parse(request.body);
-      const secret = `tb_${randomToken()}`;
+      const secret = `lk_${randomToken()}`;
       const { rows } = await sql.query<ApiKey>(
         `INSERT INTO api_keys (service_id, name, prefix, key_hash)
          SELECT id, $2, $3, $4 FROM services WHERE id = $1 RETURNING ${KEY_COLUMNS}`,

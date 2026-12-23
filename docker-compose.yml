@@ -12,12 +12,12 @@ services:
     image: postgres:17-alpine
     ports: ["127.0.0.1:5432:5432"]
     environment:
-      POSTGRES_USER: tailboard
-      POSTGRES_PASSWORD: tailboard
-      POSTGRES_DB: tailboard
+      POSTGRES_USER: logkestrel
+      POSTGRES_PASSWORD: logkestrel
+      POSTGRES_DB: logkestrel
     volumes: ["postgres:/var/lib/postgresql/data"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tailboard"]
+      test: ["CMD-SHELL", "pg_isready -U logkestrel"]
       interval: 5s
       retries: 12
 
@@ -28,8 +28,8 @@ services:
     command: sh -c "node apps/api/src/seed.ts && exec node apps/api/src/server.ts"
     ports: ["127.0.0.1:4000:4000"]
     environment:
-      MONGO_URL: mongodb://mongo:27017/tailboard
-      POSTGRES_URL: postgres://tailboard:tailboard@postgres:5432/tailboard
+      MONGO_URL: mongodb://mongo:27017/logkestrel
+      POSTGRES_URL: postgres://logkestrel:logkestrel@postgres:5432/logkestrel
       DEMO_MODE: "true"
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       AI_DAILY_LIMIT: ${AI_DAILY_LIMIT:-50}

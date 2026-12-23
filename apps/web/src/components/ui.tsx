@@ -1,4 +1,4 @@
-import type { Level, Severity } from '@tailboard/shared';
+import type { Level, Severity } from '@logkestrel/shared';
 import clsx from 'clsx';
 import { Check, CircleAlert, Copy, Flame, TriangleAlert, X } from 'lucide-react';
 import {

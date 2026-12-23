@@ -1,4 +1,4 @@
-import type { AttributeValue, Level } from '@tailboard/shared';
+import type { AttributeValue, Level } from '@logkestrel/shared';
 import { type Collection, type Db, MongoClient, type ObjectId } from 'mongodb';
 import type { Config } from '../config.ts';
 

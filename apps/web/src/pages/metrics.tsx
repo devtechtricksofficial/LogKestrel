@@ -1,4 +1,4 @@
-import { METRIC_META, METRICS, type MetricName, type MetricsResponse } from '@tailboard/shared';
+import { METRIC_META, METRICS, type MetricName, type MetricsResponse } from '@logkestrel/shared';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { useState } from 'react';

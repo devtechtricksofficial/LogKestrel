@@ -1,5 +1,5 @@
 {
-  "name": "@tailboard/web",
+  "name": "@logkestrel/web",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@tailboard/shared": "^1.0.0",
+    "@logkestrel/shared": "^1.0.0",
     "@tanstack/react-query": "^5.108.9",
     "@tanstack/react-virtual": "^3.15.4",
     "clsx": "^2.1.1",

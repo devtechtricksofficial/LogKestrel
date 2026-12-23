@@ -4,7 +4,7 @@ import {
   formatConditionValue,
   type Incident,
   type IncidentEvent,
-} from '@tailboard/shared';
+} from '@logkestrel/shared';
 import type { FastifyBaseLogger } from 'fastify';
 import type { Filter } from 'mongodb';
 import type { LogDoc, Mongo } from '../db/mongo.ts';

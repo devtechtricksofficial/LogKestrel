@@ -1,4 +1,4 @@
-import { AlertCondition, type AlertRule, AlertRuleInput } from '@tailboard/shared';
+import { AlertCondition, type AlertRule, AlertRuleInput } from '@logkestrel/shared';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { Deps } from '../app.ts';

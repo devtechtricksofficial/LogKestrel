@@ -1,4 +1,4 @@
-import type { Trace } from '@tailboard/shared';
+import type { Trace } from '@logkestrel/shared';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { Deps } from '../app.ts';

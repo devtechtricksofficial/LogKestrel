@@ -1,5 +1,5 @@
 import { EventEmitter } from 'node:events';
-import type { IncidentEvent } from '@tailboard/shared';
+import type { IncidentEvent } from '@logkestrel/shared';
 import type { LogDoc } from '../db/mongo.ts';
 
 /**

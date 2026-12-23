@@ -1,4 +1,4 @@
-import type { ApiError } from '@tailboard/shared';
+import type { ApiError } from '@logkestrel/shared';
 
 export class RequestError extends Error {
   readonly status: number;
@@ -62,7 +62,7 @@ async function send(method: string, url: string, body?: unknown, signal?: AbortS
     });
   } catch (error) {
     if (signal?.aborted) throw error;
-    throw new RequestError(0, 'offline', "Can't reach the Tailboard API. Check that it's running");
+    throw new RequestError(0, 'offline', "Can't reach the LogKestrel API. Check that it's running");
   }
 }
 

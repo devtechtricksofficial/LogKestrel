@@ -1,4 +1,4 @@
-import { formatConditionValue, type Incident, type Overview } from '@tailboard/shared';
+import { formatConditionValue, type Incident, type Overview } from '@logkestrel/shared';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { ArrowDown, ArrowRight, ArrowUp } from 'lucide-react';

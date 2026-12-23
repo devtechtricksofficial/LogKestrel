@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import type { Role } from '@tailboard/shared';
+import type { Role } from '@logkestrel/shared';
 import pg from 'pg';
 import { buildApp } from '../src/app.ts';
 import { loadConfig } from '../src/config.ts';
@@ -9,7 +9,7 @@ import { createUser } from '../src/modules/auth.ts';
 
 /** Boots the real app on throwaway databases, one pair per test file. */
 export async function startTestApp(env: Record<string, string> = {}) {
-  const name = `tailboard_test_${randomBytes(4).toString('hex')}`;
+  const name = `logkestrel_test_${randomBytes(4).toString('hex')}`;
   const base = loadConfig({
     NODE_ENV: 'test',
     MONGO_URL: process.env.MONGO_URL,
