@@ -31,6 +31,8 @@ services:
       MONGO_URL: mongodb://mongo:27017/tailboard
       POSTGRES_URL: postgres://tailboard:tailboard@postgres:5432/tailboard
       DEMO_MODE: "true"
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_DAILY_LIMIT: ${AI_DAILY_LIMIT:-50}
     depends_on:
       mongo: { condition: service_healthy }
       postgres: { condition: service_healthy }

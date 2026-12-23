@@ -1,0 +1,36 @@
+{
+  "name": "tailboard-logger",
+  "version": "1.0.0",
+  "description": "Send structured logs from Node.js to Tailboard. Batches, retries, and never throws into your app.",
+  "keywords": [
+    "logger",
+    "logging",
+    "tailboard",
+    "observability"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devtechtricksofficial/log-monitoring-dashboard-project.git",
+    "directory": "packages/logger"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  }
+}

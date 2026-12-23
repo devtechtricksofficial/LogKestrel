@@ -69,9 +69,19 @@ export async function prepareMongo(
     { key: { ts: -1, _id: -1 } },
     { key: { service: 1, ts: -1, _id: -1 } },
     { key: { level: 1, ts: -1, _id: -1 } },
-    { key: { traceId: 1, ts: -1 }, partialFilterExpression: { traceId: { $type: 'string' } } },
-    { key: { fingerprint: 1, ts: -1 }, partialFilterExpression: { fingerprint: { $type: 'string' } } },
+    // Only logs that have the field. Written as "> ''" because the planner can tell that any
+    // non-empty string matches it; with "$type: string" it can't, and scans everything instead.
+    { key: { traceId: 1, ts: -1 }, name: 'trace', partialFilterExpression: { traceId: { $gt: '' } } },
+    {
+      key: { fingerprint: 1, ts: -1 },
+      name: 'fingerprint',
+      partialFilterExpression: { fingerprint: { $gt: '' } },
+    },
   ]);
+  // Earlier versions created these with the "$type" condition.
+  for (const { name } of await logs.indexes()) {
+    if (name === 'traceId_1_ts_-1' || name === 'fingerprint_1_ts_-1') await logs.dropIndex(name);
+  }
 }
 
 function ignoreAlreadyExists(error: unknown) {

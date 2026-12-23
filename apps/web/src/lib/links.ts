@@ -4,6 +4,8 @@ export function logsLink(q: string, range: Record<string, string> = { range: '24
   return `/logs?${new URLSearchParams({ q, ...range })}`;
 }
 
+export const traceLink = (traceId: string) => `/traces/${encodeURIComponent(traceId)}`;
+
 /** Where to look when a condition fires. */
 function conditionTarget(c: AlertCondition): { path: string; q?: string } {
   if (c.kind === 'metric') return { path: '/metrics' };

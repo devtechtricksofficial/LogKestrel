@@ -8,12 +8,13 @@ import { connectPostgres, migrate } from '../src/db/postgres.ts';
 import { createUser } from '../src/modules/auth.ts';
 
 /** Boots the real app on throwaway databases, one pair per test file. */
-export async function startTestApp() {
+export async function startTestApp(env: Record<string, string> = {}) {
   const name = `tailboard_test_${randomBytes(4).toString('hex')}`;
   const base = loadConfig({
     NODE_ENV: 'test',
     MONGO_URL: process.env.MONGO_URL,
     POSTGRES_URL: process.env.POSTGRES_URL,
+    ...env,
   });
   const withDatabase = (url: string) => Object.assign(new URL(url), { pathname: `/${name}` }).toString();
   const config = {

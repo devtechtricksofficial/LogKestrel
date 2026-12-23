@@ -125,7 +125,7 @@ export function shopperRequest(at: Date, outage: Scenario | null): DemoLog[] {
     log(
       'payments',
       'error',
-      `Charge for ${order} failed: card provider timed out after 10000 ms`,
+      `Charge for ${order} failed: no answer from card provider in 2000 ms`,
       {
         order_id: order,
         provider: 'northbank',

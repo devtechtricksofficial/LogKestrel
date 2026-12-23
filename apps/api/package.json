@@ -11,6 +11,7 @@
     "test": "vitest run --testTimeout=15000 --hookTimeout=30000"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@fastify/cookie": "^11.1.6",
     "@fastify/helmet": "^13.2.1",
     "@fastify/rate-limit": "^11.3.1",

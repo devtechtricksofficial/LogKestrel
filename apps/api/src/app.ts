@@ -16,11 +16,13 @@ import { AlertEngine } from './modules/alert-engine.ts';
 import { alertRoutes } from './modules/alerts.ts';
 import { loginRoutes, requireSession, sessionRoutes } from './modules/auth.ts';
 import { DemoSimulator, demoRoutes } from './modules/demo.ts';
+import { explainRoutes } from './modules/explain.ts';
 import { IngestService, ingestRoutes } from './modules/ingest.ts';
 import { logRoutes } from './modules/logs.ts';
 import { metricRoutes } from './modules/metrics.ts';
 import { overviewRoutes } from './modules/overview.ts';
 import { serviceRoutes } from './modules/services.ts';
+import { traceRoutes } from './modules/traces.ts';
 
 export interface Deps {
   config: Config;
@@ -92,6 +94,8 @@ export async function buildApp({ config, sql, mongo }: Pick<Deps, 'config' | 'sq
         sessionRoutes,
         overviewRoutes,
         logRoutes,
+        traceRoutes,
+        explainRoutes,
         metricRoutes,
         alertRoutes,
         serviceRoutes,

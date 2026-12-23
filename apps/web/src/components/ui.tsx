@@ -28,6 +28,13 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   busy?: boolean;
 };
 
+export const buttonClass = (variant: keyof typeof BUTTON = 'secondary', className?: string) =>
+  clsx(
+    'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+    BUTTON[variant],
+    className,
+  );
+
 export function Button({ variant = 'secondary', busy, className, children, ...props }: ButtonProps) {
   return (
     <button
@@ -35,11 +42,7 @@ export function Button({ variant = 'secondary', busy, className, children, ...pr
       {...props}
       disabled={props.disabled || busy}
       aria-busy={busy || undefined}
-      className={clsx(
-        'inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50',
-        BUTTON[variant],
-        className,
-      )}
+      className={buttonClass(variant, className)}
     >
       {children}
     </button>

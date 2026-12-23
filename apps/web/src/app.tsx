@@ -9,6 +9,7 @@ import { LogsPage } from './pages/logs.tsx';
 import { MetricsPage } from './pages/metrics.tsx';
 import { OverviewPage } from './pages/overview.tsx';
 import { ServicesPage } from './pages/services.tsx';
+import { TracePage } from './pages/trace.tsx';
 
 export function App() {
   const user = useUser();
@@ -22,6 +23,7 @@ export function App() {
       <Route element={<Shell />}>
         <Route index element={<OverviewPage />} />
         <Route path="logs" element={<LogsPage />} />
+        <Route path="traces/:traceId" element={<TracePage />} />
         <Route path="metrics" element={<MetricsPage />} />
         <Route path="alerts" element={<AlertsPage />} />
         <Route path="services" element={<ServicesPage />} />

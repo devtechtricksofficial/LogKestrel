@@ -1,18 +1,24 @@
 import type { LogEntry, QueryTerm } from '@tailboard/shared';
 import { ListFilter, ListTree, X } from 'lucide-react';
+import { Link } from 'react-router';
 import { formatDateTime } from '../lib/format.ts';
-import { Button, CopyButton, IconButton, LevelText } from './ui.tsx';
+import { traceLink } from '../lib/links.ts';
+import { ExplainPanel } from './explain-panel.tsx';
+import { Button, buttonClass, CopyButton, IconButton, LevelText } from './ui.tsx';
 
 export function LogDetail({
   log,
   onClose,
   onFilter,
   onReplace,
+  inTrace,
 }: {
   log: LogEntry;
   onClose: () => void;
   onFilter: (term: QueryTerm) => void;
   onReplace: (q: string) => void;
+  /** Already on the timeline, so don't offer to go there. */
+  inTrace?: boolean;
 }) {
   const field = (name: 'service' | 'host' | 'level', value: string) => ({
     name,
@@ -51,10 +57,10 @@ export function LogDetail({
           {log.message}
         </pre>
         <div className="mt-3 flex flex-wrap gap-2">
-          {log.traceId && (
-            <Button variant="primary" onClick={() => onReplace(`trace:${log.traceId}`)}>
+          {log.traceId && !inTrace && (
+            <Link to={traceLink(log.traceId)} className={buttonClass('primary')}>
               <ListTree size={16} aria-hidden /> Follow this request
-            </Button>
+            </Link>
           )}
           {log.fingerprint && (
             <Button onClick={() => onReplace(`fingerprint:${log.fingerprint}`)}>
@@ -63,6 +69,7 @@ export function LogDetail({
           )}
           <CopyButton text={JSON.stringify(log, null, 2)} label="Copy JSON" />
         </div>
+        {log.fingerprint && <ExplainPanel key={log.id} logId={log.id} />}
         <dl className="mt-5 border-t">
           {fields.map(({ name, value, term }) => (
             <div key={name} className="group flex items-start gap-3 border-b py-1.5 font-mono text-[12.5px]">

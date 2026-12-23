@@ -140,7 +140,7 @@ export function logRoutes({ mongo, bus }: Deps) {
 
     app.get('/logs/stream', async (request, reply) => {
       const matches = toPredicate(parseOrThrow(Search.parse(request.query).q));
-      const stream = openEventStream(request, reply);
+      const stream = openEventStream(reply);
       let pending: LogDoc[] = [];
       let dropped = 0;
 

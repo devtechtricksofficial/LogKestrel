@@ -18,10 +18,41 @@ export function withParams(path: string, params: Params = {}): string {
   return search.size ? `/api${path}?${search}` : `/api${path}`;
 }
 
-async function request<T>(method: string, url: string, body?: unknown, signal?: AbortSignal): Promise<T> {
-  let response: Response;
+/** Reads a server-sent event stream from a POST, which EventSource can't send. */
+export async function* postStream(
+  path: string,
+  body: unknown,
+): AsyncGenerator<{ event: string; data: unknown }> {
+  const response = await send('POST', withParams(path), body);
+  if (!response.ok) throw await toError(response);
+  if (!response.body) return;
+  let buffer = '';
+  for await (const chunk of readText(response.body)) {
+    buffer += chunk;
+    const messages = buffer.split('\n\n');
+    buffer = messages.pop() ?? '';
+    for (const message of messages) {
+      const event = /^event: (.*)$/m.exec(message)?.[1];
+      const data = /^data: (.*)$/m.exec(message)?.[1];
+      if (event && data) yield { event, data: JSON.parse(data) };
+    }
+  }
+}
+
+/** Safari can't iterate a ReadableStream directly yet. */
+async function* readText(stream: ReadableStream<Uint8Array>): AsyncGenerator<string> {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return;
+    yield decoder.decode(value, { stream: true });
+  }
+}
+
+async function send(method: string, url: string, body?: unknown, signal?: AbortSignal): Promise<Response> {
   try {
-    response = await fetch(url, {
+    return await fetch(url, {
       method,
       signal: signal ?? null,
       ...(body !== undefined && {
@@ -33,14 +64,19 @@ async function request<T>(method: string, url: string, body?: unknown, signal?: 
     if (signal?.aborted) throw error;
     throw new RequestError(0, 'offline', "Can't reach the Tailboard API. Check that it's running");
   }
+}
+
+async function toError(response: Response): Promise<RequestError> {
+  const data = (await response.json().catch(() => null)) as ApiError | null;
+  const { code = 'unknown', message = `The server answered ${response.status}` } = data?.error ?? {};
+  return new RequestError(response.status, code, message);
+}
+
+async function request<T>(method: string, url: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  const response = await send(method, url, body, signal);
   if (response.status === 204) return undefined as T;
-  const data = await response.json().catch(() => null);
-  if (!response.ok) {
-    const { code = 'unknown', message = `The server answered ${response.status}` } =
-      (data as ApiError | null)?.error ?? {};
-    throw new RequestError(response.status, code, message);
-  }
-  return data as T;
+  if (!response.ok) throw await toError(response);
+  return (await response.json()) as T;
 }
 
 export const api = {

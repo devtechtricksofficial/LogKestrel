@@ -1,6 +1,6 @@
 import { IngestLogsBody, IngestMetricsBody, type LogInput, type MetricSample } from '@tailboard/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
-import { ObjectId } from 'mongodb';
+import { MongoBulkWriteError, ObjectId, type WriteError } from 'mongodb';
 import type { Deps } from '../app.ts';
 import type { LogDoc, Mongo } from '../db/mongo.ts';
 import type { Sql } from '../db/postgres.ts';
@@ -22,7 +22,7 @@ function resolveTimestamp(value: string | undefined, now: Date): Date {
 
 export function toLogDoc(service: string, input: LogInput, now = new Date()): LogDoc {
   return {
-    _id: new ObjectId(),
+    _id: new ObjectId(input.id),
     ts: resolveTimestamp(input.timestamp, now),
     level: input.level,
     service,
@@ -33,6 +33,16 @@ export function toLogDoc(service: string, input: LogInput, now = new Date()): Lo
       input.level === 'error' || input.level === 'fatal' ? fingerprint(service, input.message) : null,
     attributes: input.attributes ?? {},
   };
+}
+
+const DUPLICATE_KEY = 11000;
+
+/** Positions of already stored documents, or null if anything else went wrong. */
+function duplicateIndexes(error: unknown): Set<number> | null {
+  if (!(error instanceof MongoBulkWriteError)) return null;
+  const failures = [error.writeErrors].flat() as WriteError[];
+  const onlyDuplicates = failures.length > 0 && failures.every((f) => f.code === DUPLICATE_KEY);
+  return onlyDuplicates ? new Set(failures.map((f) => f.index)) : null;
 }
 
 export class IngestService {
@@ -48,8 +58,16 @@ export class IngestService {
   async logs(service: string, inputs: LogInput[]): Promise<void> {
     const now = new Date();
     const docs = inputs.map((input) => toLogDoc(service, input, now));
-    await this.#mongo.logs.insertMany(docs, { ordered: false });
-    this.#bus.publishLogs(docs);
+    let stored = docs;
+    try {
+      await this.#mongo.logs.insertMany(docs, { ordered: false });
+    } catch (error) {
+      // A sender that never saw our answer retries. Logs we already have are a success, not an error.
+      const repeated = duplicateIndexes(error);
+      if (!repeated) throw error;
+      stored = docs.filter((_, i) => !repeated.has(i));
+    }
+    if (stored.length) this.#bus.publishLogs(stored);
   }
 
   async metrics(service: string, samples: MetricSample[]): Promise<void> {

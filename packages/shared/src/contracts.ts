@@ -11,6 +11,11 @@ export type AttributeValue = string | number | boolean | null;
 
 /** What a client sends. The service name is taken from the API key, so it can't be spoofed. */
 export const LogInput = z.object({
+  /** Chosen by the sender, so a batch that is sent twice is stored once. */
+  id: z
+    .string()
+    .regex(/^[0-9a-f]{24}$/, 'use 24 lowercase hex digits')
+    .optional(),
   timestamp: z.iso.datetime({ offset: true }).optional(),
   level: Level,
   message: z.string().min(1).max(8_000),
@@ -70,6 +75,27 @@ export interface LiveBatch {
   items: LogEntry[];
   /** Matching logs left out because they arrived faster than the stream sends. */
   dropped: number;
+}
+
+export interface Trace {
+  traceId: string;
+  /** Oldest first. */
+  logs: LogEntry[];
+  truncated: boolean;
+}
+
+/* ---------- AI explanations ---------- */
+
+export interface Explanation {
+  /** Markdown limited to headings, paragraphs, bullets and inline code. */
+  body: string;
+  /** The occurrence it was written for. Other errors with the same fingerprint share it. */
+  logId: string;
+  createdAt: string;
+}
+export interface ExplanationStatus {
+  enabled: boolean;
+  latest: Explanation | null;
 }
 
 /* ---------- Metrics ---------- */

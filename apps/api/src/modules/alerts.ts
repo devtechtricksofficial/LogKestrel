@@ -79,8 +79,8 @@ export function alertRoutes({ sql, mongo, bus, alerts }: Deps) {
       return alerts.announce('acknowledged', id);
     });
 
-    app.get('/alerts/stream', async (request, reply) => {
-      const stream = openEventStream(request, reply);
+    app.get('/alerts/stream', async (_request, reply) => {
+      const stream = openEventStream(reply);
       stream.onClose(bus.onIncident((event) => stream.send('incident', event)));
     });
   };

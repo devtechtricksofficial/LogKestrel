@@ -19,6 +19,9 @@ const Env = z.object({
   ALERT_WEBHOOK_URL: z.union([z.url(), z.literal('')]).optional(),
   /** Generates traffic for five fictional services. */
   DEMO_MODE: flag.default(false),
+  /** Enables "Explain this error". Each new explanation is a paid request to Claude. */
+  ANTHROPIC_API_KEY: z.string().optional(),
+  AI_DAILY_LIMIT: z.coerce.number().int().min(0).default(50),
   ADMIN_EMAIL: z.union([z.email(), z.literal('')]).optional(),
   ADMIN_PASSWORD: z.union([z.string().min(10), z.literal('')]).optional(),
 });
